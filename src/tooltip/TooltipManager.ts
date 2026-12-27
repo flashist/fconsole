@@ -28,6 +28,7 @@ export class TooltipManager extends BaseObject {
         this.mouseShift = new Point();
 
         this.tooltipInsideCont = new FContainer();
+        this.tooltipInsideCont.eventMode = "none";
         this.tooltipInsideCont.addChild(this.tooltip.view);
 
         this.hide();
@@ -84,14 +85,14 @@ export class TooltipManager extends BaseObject {
 
         if (tempPos.x < 0) {
             tempPos.x = 0;
-        } else if (tempPos.x + this.tooltip.view.width > FApp.instance.renderer.width) {
-            tempPos.x = FApp.instance.renderer.width - this.tooltip.view.width;
+        } else if (tempPos.x + this.tooltip.view.width > FApp.instance.screen.width) {
+            tempPos.x = FApp.instance.screen.width - this.tooltip.view.width;
         }
 
         if (tempPos.y < 0) {
             tempPos.y = 0;
-        } else if (tempPos.y + this.tooltip.view.height > FApp.instance.renderer.height) {
-            tempPos.y = FApp.instance.renderer.height - this.tooltip.view.height;
+        } else if (tempPos.y + this.tooltip.view.height > FApp.instance.screen.height) {
+            tempPos.y = FApp.instance.screen.height - this.tooltip.view.height;
         }
 
         tempPos = this.tooltip.view.parent.toLocal(tempPos);

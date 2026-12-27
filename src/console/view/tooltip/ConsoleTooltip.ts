@@ -92,15 +92,14 @@ export class ConsoleTooltip extends BaseTooltip {
             this.contentCont.width + FC.config.tooltipSettings.bgToContentShift.x,
             this.contentCont.height + FC.config.tooltipSettings.bgToContentShift.y
         );
-        this.bg.setStrokeStyle(
+        this.bg.fill({ color: FC.config.tooltipSettings.bgColor, alpha: FC.config.tooltipSettings.bgAlpha });
+        this.bg.stroke(
             {
                 width: FC.config.tooltipSettings.borderWidth,
                 color: FC.config.tooltipSettings.borderColor,
                 alpha: FC.config.tooltipSettings.borderAlpha
             }
         );
-        this.bg.fill({ color: FC.config.tooltipSettings.bgColor, alpha: FC.config.tooltipSettings.bgAlpha });
-        // this.bg.endFill();
 
         this.contentCont.x = this.bg.x + ((this.bg.width - this.contentCont.width) >> 1);
         this.contentCont.y = this.bg.y + ((this.bg.height - this.contentCont.height) >> 1);

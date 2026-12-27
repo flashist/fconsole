@@ -23,7 +23,7 @@ export class DisplayListItemView extends FContainer<IFDisplayObjectUnderPointVO>
 
         this.contentCont = new FContainer();
         this.addChild(this.contentCont);
-        this.contentCont.interactive = true;
+        this.contentCont.eventMode = "static";
         this.contentCont.cursor = 'pointer';
 
         this.field = new FLabel({

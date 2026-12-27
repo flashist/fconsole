@@ -1,5 +1,5 @@
 import { StringTools, NumberTools } from "@flashist/fcore";
-import { FContainer, FLabel, Graphics } from "@flashist/flibs";
+import { FApp, FContainer, FLabel, Graphics } from "@flashist/flibs";
 import { FC } from "../../FC";
 
 export class FpsMeterView extends FContainer {
@@ -7,8 +7,6 @@ export class FpsMeterView extends FContainer {
     protected field: FLabel;
     protected border: Graphics;
 
-    protected prevTime: number = 0;
-    protected time: number = 0;
     protected stepFps: number = 0;
     //
     protected fpsValues: number[] = [];
@@ -48,17 +46,20 @@ export class FpsMeterView extends FContainer {
     protected onAddedToStage(): void {
         super.onAddedToStage();
 
-        this.checkFps();
+        FApp.instance.ticker.add(this.checkFps, this);
+    }
+
+    protected onRemovedFromStage(): void {
+        FApp.instance.ticker.remove(this.checkFps, this);
+        super.onRemovedFromStage();
     }
 
     protected checkFps(): void {
-        if (!this.stage) {
+        const fps = FApp.instance.ticker.FPS;
+        if (!Number.isFinite(fps) || fps <= 0) {
             return;
         }
-
-        this.time = Date.now();
-        let delta: number = this.time - this.prevTime;
-        this.stepFps = NumberTools.roundTo(1000 / delta, 0.1);
+        this.stepFps = NumberTools.roundTo(fps, 0.1);
 
         if (this.fpsValues.length >= FC.config.fpsSettings.cumulativeFpsCount) {
             let lastFps: number = this.fpsValues.shift();
@@ -76,13 +77,5 @@ export class FpsMeterView extends FContainer {
                 Math.floor(this.cumulativeFpsValue / this.fpsValues.length)
             );
         }
-
-        this.prevTime = this.time;
-
-        requestAnimationFrame(
-            () => {
-                this.checkFps()
-            }
-        );
     }
 }

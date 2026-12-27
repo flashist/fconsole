@@ -1,5 +1,5 @@
 # FConsole
-Bunch* of useful debug tools for speeding up development process of [Pixi.js](https://github.com/pixijs/pixi.js)** based applications. Written in [TypeScript](https://github.com/Microsoft/TypeScript).
+A collection of useful debug tools for speeding up development process of [Pixi.js](https://github.com/pixijs/pixi.js) based applications. Written in [TypeScript](https://github.com/Microsoft/TypeScript).
 
 *Inspired by [Flash-Console](https://github.com/junkbyte/flash-console).*
 
@@ -58,90 +58,28 @@ Bunch* of useful debug tools for speeding up development process of [Pixi.js](ht
  
 # Installation
 
-FConsole can be installed with [NPM](https://docs.npmjs.com/getting-started/what-is-npm):
-
-```
-$> npm install fconsole
+```sh
+npm install @flashist/fconsole @flashist/flibs pixi.js@^8.24.0 gsap howler
 ```
 
-# Usage Example (TypeScript)
+# Usage with PixiJS 8
 
-## With native [Pixi.js](https://github.com/pixijs/pixi.js)
-```TypeScript
-import {EngineAdapter, PixiAdapter} from "fgraphics/dist/index";
-import {FC} from "fconsole/dist/index";
+```ts
+import { FApp } from "@flashist/flibs";
+import { FC } from "@flashist/fconsole";
 
-// Native Pixi.js renderer
-let renderer = PIXI.autoDetectRenderer(800, 600);
-document.body.appendChild(renderer.view);
-// Native main container
-let stage = new PIXI.Container();
-
-// At the very beginning we need to instantiate a graphics adapter (in our case the Pixi.js adapter).
-EngineAdapter.instance = new PixiAdapter({renderer: renderer, nativeStage: stage});
-// Initialization of the console (should be initialized after initialization of the adapter)
-FC.startInit(EngineAdapter.instance.createDisplayObjectContainerWrapper(stage));
-// Optional (to make the console visible from the beginning)
+const app = new FApp();
+await app.init({ width: 800, height: 600 });
+document.body.appendChild(app.canvas);
+app.stage.eventMode = "static";
+app.stage.hitArea = app.screen;
+FC.startInit(app.stage);
 FC.visible = true;
 ```
 
-## With the [Graphics Adapter API](https://github.com/flashist/fgraphics)
-```TypeScript
-import {EngineAdapter, PixiAdapter, TickerEvent} from "fgraphics/dist/index";
-import {FC} from "fconsole/dist/index";
+Set a Pixi object's `label` to identify it in the display list. The console uses
+the initialized FApp ticker and pointer, including when inspecting native Pixi objects.
 
-// Initialization of the grpahics adapter (in our case the Pixi.js adapter)
-EngineAdapter.instance = new PixiAdapter(
-  {
-    rendererSettings: {
-      backgroundColor: 0xAAAAAA
-    },
-    rendererWidth: 800,
-    rendererHeight: 600
-  }
-);
-// Append the renderer canvas to the DOM
-document.body.appendChild(EngineAdapter.instance.canvas);
-
-// Render graphics by ticker events
-EngineAdapter.instance.mainTicker.addEventListener(
-  TickerEvent.TICK,
-  () => {
-    EngineAdapter.instance.renderGraphics();
-  }
-);
-
-// Initialization of the console (should be initialized after initialization of the adapter)
-FC.startInit(EngineAdapter.instance.stage);
-// Optional (to make the console visible from the beginning)
-FC.visible = true;
-```
-
-## [SystemJS](https://github.com/systemjs/systemjs) config (example)
-```TypeScript
-SystemJS.config(
-  {
-    transpiler: "typescript",
-    packages: {
-      "src": {defaultExtension: "ts"},
-      "fcore": {defaultExtension: "js"},
-      "fgraphics": {defaultExtension: "js"},
-      "flibs": {defaultExtension: "js"},
-      "fconsole": {defaultExtension: "js"},
-      "eventemitter3": {defaultExtension: "js"}
-    },
-    map: {
-      "fcore": "node_modules/fcore",
-      "fgraphics": "node_modules/fgraphics",
-      "flibs": "node_modules/flibs",
-      "fconsole": "node_modules/fconsole",
-      "eventemitter3": "node_modules/eventemitter3/index.js"
-    }
-  }
-);
-```
-
-# Notes
-\* Actually, there are only 2 implemented features yet (up to the August 29, 2016): Display List Inspector and Properties Editing. In my opinion, these two are the most useful and important features from [Flash-Console](https://github.com/junkbyte/flash-console) and I wanted to implement them the first. [Other features are planned](https://github.com/flashist/fconsole/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) to be implemented.
-
-\*\* At the current moment (up to the August 29, 2016) the console works only with Pixi.js library but the [fgraphics](https://github.com/flashist/fgraphics) lib was developed to be enhanced for supporting different game engines. [The next major adapter which is planned](https://github.com/flashist/fconsole/issues/4) to be implemented is the [EaselJS](https://github.com/CreateJS/EaselJS) adapter.
+For local development, build the sibling `flibs` checkout first. Run `npm ci`,
+`npm run deps:local` and `npm run build` here. Repeat the last two commands
+after changing FLibs. The local install leaves registry versions in the lockfile.

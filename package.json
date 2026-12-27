@@ -25,18 +25,27 @@
   ],
   "main": "index.js",
   "typings": "index.d.ts",
-  "scripts": {},
+  "scripts": {
+    "build": "rimraf dist && tsc && gulp copy-to-dist",
+    "deps:local": "npm install --no-save --install-links ../flibs/dist"
+  },
   "dependencies": {
+    "@flashist/fcore": "^0.0.190",
     "@flashist/flibs": "^0.0.385"
   },
   "devDependencies": {
     "@flashist/fbuildscripts": "^0.0.67",
-    "pixi.js": "^8.8.1",
-    "typescript": "^5.8.2"
+    "gulp": "^5.0.1",
+    "pixi.js": "^8.24.0",
+    "rimraf": "^6.1.6",
+    "typescript": "^7.1.2"
   },
   "bugs": {
     "url": "https://github.com/flashist/fconsole/issues"
   },
   "homepage": "https://github.com/flashist/fconsole#readme",
-  "author": "Mark Dolbyrev"
+  "author": "Mark Dolbyrev",
+  "peerDependencies": {
+    "pixi.js": "^8.24.0"
+  }
 }

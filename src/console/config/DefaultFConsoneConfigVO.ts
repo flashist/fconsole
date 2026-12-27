@@ -101,7 +101,7 @@ export class DefaultFConsoneConfigVO implements IFConsoleConfigVO {
         hierarchyLabelColorOver: 0xFF9900,
         hierarchyLabelSize: 14,
 
-        nameParamName: "name",
+        nameParamName: "label",
         additionalInfoParams: {
             "x": { toFixed: 2 },
             "y": { toFixed: 2 },

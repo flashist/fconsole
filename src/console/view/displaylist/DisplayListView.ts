@@ -40,7 +40,7 @@ export class DisplayListView extends BaseConsoleView {
 
     private closeBtn: BaseConsoleButton;
     private lastUnderPointData: IFDisplayObjectUnderPointVO;
-    private lastAllObjectsUnderPointList: any[];
+    private lastAllObjectsUnderPointList: any[] = [];
 
     private forceUpdateUnderPointView: boolean;
 
@@ -720,6 +720,11 @@ export class DisplayListView extends BaseConsoleView {
 
     protected commitDisplayListData(): void {
         if (!this.lastUnderPointData) {
+            if (this.displayListItemsCont?.children.length) {
+                this.clearDisplayListItems();
+                this.displayListField.text = "";
+                this.arrange();
+            }
             return;
         }
 

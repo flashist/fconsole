@@ -1,20 +1,19 @@
 {
   "compilerOptions": {
-    "target": "es6",
-    "module": "es2015",
-    "moduleResolution": "node",
+    "target": "es2020",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "lib": [
-      "es2018",
+      "es2020",
       "dom"
     ],
-
-    "skipLibCheck": true,
-
     "sourceMap": true,
     "declaration": true,
-
     "outDir": "dist/",
-    "declarationDir": "dist/"
+    "declarationDir": "dist/",
+    "strict": false,
+    "rootDir": "src",
+    "noEmitOnError": true
   },
   "include": [
     "src/**/*"

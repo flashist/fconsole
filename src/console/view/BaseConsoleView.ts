@@ -54,7 +54,7 @@ export class BaseConsoleView extends BaseObject {
         this.bgGraphics = new Graphics();
         this.view.addChild(this.bgGraphics);
         //
-        this.bgGraphics.interactive = true;
+        this.bgGraphics.eventMode = "static";
 
         this.dragHelper = new DragHelper();
         this.dragHelper.view = (this.bgGraphics as any);
@@ -211,10 +211,8 @@ export class BaseConsoleView extends BaseObject {
                 tempWidth,
                 tempHeight
             );
-            this.bgGraphics.setStrokeStyle({ width: FC.config.viewSettings.borderWidth, color: FC.config.viewSettings.borderColor, alpha: FC.config.viewSettings.borderAlpha });
             this.bgGraphics.fill({ color: FC.config.viewSettings.bgColor, alpha: FC.config.viewSettings.bgAlpha });
-
-            this.bgGraphics.endFill();
+            this.bgGraphics.stroke({ width: FC.config.viewSettings.borderWidth, color: FC.config.viewSettings.borderColor, alpha: FC.config.viewSettings.borderAlpha });
         }
 
         this.contentCont.x = this.bgGraphics.x + ((this.bgGraphics.width - this.contentCont.width) >> 1);

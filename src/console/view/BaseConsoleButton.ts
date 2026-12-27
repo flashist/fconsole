@@ -24,7 +24,7 @@ export class BaseConsoleButton extends BaseObject {
         this._text = "";
 
         this.view = new FContainer();
-        this.view.interactive = true;
+        this.view.eventMode = "static";
         this.view.cursor = 'pointer';
 
         this.field = new FLabel({
