@@ -3,6 +3,7 @@ import { FApp, FContainer, FLabel, Graphics } from "@flashist/flibs";
 import { FC } from "../../FC";
 
 export class FpsMeterView extends FContainer {
+    private ownerTicker?: FApp["ticker"];
 
     protected field: FLabel;
     protected border: Graphics;
@@ -46,16 +47,18 @@ export class FpsMeterView extends FContainer {
     protected onAddedToStage(): void {
         super.onAddedToStage();
 
-        FApp.instance.ticker.add(this.checkFps, this);
+        this.ownerTicker = FApp.instance.ticker;
+        this.ownerTicker.add(this.checkFps, this);
     }
 
     protected onRemovedFromStage(): void {
-        FApp.instance.ticker.remove(this.checkFps, this);
+        this.ownerTicker?.remove(this.checkFps, this);
+        this.ownerTicker = undefined;
         super.onRemovedFromStage();
     }
 
     protected checkFps(): void {
-        const fps = FApp.instance.ticker.FPS;
+        const fps = this.ownerTicker.FPS;
         if (!Number.isFinite(fps) || fps <= 0) {
             return;
         }

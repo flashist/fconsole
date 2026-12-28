@@ -80,6 +80,11 @@ FC.visible = true;
 Set a Pixi object's `label` to identify it in the display list. The console uses
 the initialized FApp ticker and pointer, including when inspecting native Pixi objects.
 
-For local development, build the sibling `flibs` checkout first. Run `npm ci`,
-`npm run deps:local` and `npm run build` here. Repeat the last two commands
-after changing FLibs. The local install leaves registry versions in the lockfile.
+Call `FC.destruction()` before destroying your PixiJS application. It detaches
+the console views, keyboard handlers and ticker callbacks. Repeated calls are
+safe. `FC.startInit()` releases a previous console before creating the next one.
+
+Run `npm ci` and `npm run build` for a standalone registry build.
+To test local changes, build FCore and FLibs first. Run `npm run deps:local`
+between install and build in FLibs and FConsole to refresh local copies
+without changing the registry lockfiles.

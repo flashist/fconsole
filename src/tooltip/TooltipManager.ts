@@ -5,6 +5,7 @@ import { BaseTooltip } from "./BaseTooltip";
 import { ITooltipData } from "./ITooltipData";
 
 export class TooltipManager extends BaseObject {
+    private ownerApp?: FApp;
 
     private static SHOW_DELAY: Number = 0.5;
 
@@ -37,13 +38,20 @@ export class TooltipManager extends BaseObject {
     protected addListeners(): void {
         super.addListeners();
 
-        FApp.instance.ticker.add(this.onTick, this);
+        this.ownerApp = FApp.instance;
+        this.ownerApp.ticker.add(this.onTick, this);
     }
 
     protected removeListeners(): void {
         super.removeListeners();
 
-        FApp.instance.ticker.remove(this.onTick, this);
+        this.ownerApp?.ticker?.remove(this.onTick, this);
+        this.ownerApp = undefined;
+    }
+
+    public destruction(): void {
+        super.destruction();
+        this.tooltip.destruction();
     }
 
     private onTick(): void {
@@ -78,21 +86,21 @@ export class TooltipManager extends BaseObject {
 
         }
 
-        const globalPos: Point = FApp.instance.getGlobalInteractionPosition();
+        const globalPos: Point = this.ownerApp.getGlobalInteractionPosition();
         let tempPos: Point = globalPos.clone();
         tempPos.x += this.mouseShift.x;
         tempPos.y += this.mouseShift.y;
 
         if (tempPos.x < 0) {
             tempPos.x = 0;
-        } else if (tempPos.x + this.tooltip.view.width > FApp.instance.screen.width) {
-            tempPos.x = FApp.instance.screen.width - this.tooltip.view.width;
+        } else if (tempPos.x + this.tooltip.view.width > this.ownerApp.screen.width) {
+            tempPos.x = this.ownerApp.screen.width - this.tooltip.view.width;
         }
 
         if (tempPos.y < 0) {
             tempPos.y = 0;
-        } else if (tempPos.y + this.tooltip.view.height > FApp.instance.screen.height) {
-            tempPos.y = FApp.instance.screen.height - this.tooltip.view.height;
+        } else if (tempPos.y + this.tooltip.view.height > this.ownerApp.screen.height) {
+            tempPos.y = this.ownerApp.screen.height - this.tooltip.view.height;
         }
 
         tempPos = this.tooltip.view.parent.toLocal(tempPos);

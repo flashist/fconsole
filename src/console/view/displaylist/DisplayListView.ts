@@ -23,6 +23,7 @@ import { FC } from "../../FC";
 import { ConsoleContentContainer } from "../ConsoleContentContainer";
 
 export class DisplayListView extends BaseConsoleView {
+    private ownerApp?: FApp;
 
     private static ARROW_KEY_CODES: string[] = [
         KeyCodes.ARROW_LEFT,
@@ -172,6 +173,11 @@ export class DisplayListView extends BaseConsoleView {
     }
 
     public destruction(): void {
+        this.pauseKeyBtn.destruction();
+        this.ignoreConsoleBtn.destruction();
+        this.additionalInfoBtn.destruction();
+        this.visualControlsBtn.destruction();
+        this.moveHelperBtn.destruction();
         super.destruction();
 
         this.lastUnderPointData = null;
@@ -191,7 +197,8 @@ export class DisplayListView extends BaseConsoleView {
             TickerEvent.TICK,
             this.onTick
         );*/
-        FApp.instance.ticker.add(this.onTick, this);
+        this.ownerApp = FApp.instance;
+        this.ownerApp.ticker.add(this.onTick, this);
 
         this.eventListenerHelper.addEventListener(
             this.closeBtn.view,
@@ -234,7 +241,8 @@ export class DisplayListView extends BaseConsoleView {
     protected removeListeners(): void {
         super.removeListeners();
 
-        FApp.instance.ticker.remove(this.onTick, this);
+        this.ownerApp?.ticker?.remove(this.onTick, this);
+        this.ownerApp = undefined;
     }
 
     private onTick(): void {
@@ -247,7 +255,7 @@ export class DisplayListView extends BaseConsoleView {
         }
 
         if (this.visible) {
-            const globalPos: Point = FApp.instance.getGlobalInteractionPosition();
+            const globalPos: Point = this.ownerApp.getGlobalInteractionPosition();
             this.lastCheckedPos.x = globalPos.x;
             this.lastCheckedPos.y = globalPos.y;
 
@@ -259,7 +267,7 @@ export class DisplayListView extends BaseConsoleView {
             }
 
             let underPointData: IFDisplayObjectUnderPointVO = FDisplayTools.getObjectsUnderPoint(
-                FApp.instance.stage,
+                this.ownerApp.stage,
                 globalPos.x,
                 globalPos.y,
                 filter

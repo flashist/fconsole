@@ -1,5 +1,5 @@
 import { BaseConsoleButton } from "../BaseConsoleButton";
-import { InputManager, InputManagerEvent, InputManagerEventData, FApp } from "@flashist/flibs";
+import { InputManager, InputManagerEvent, InputManagerEventData } from "@flashist/flibs";
 import { StringTools } from "@flashist/fcore";
 
 import { FC } from "../../FC";
@@ -21,13 +21,6 @@ export class PauseKeyButton extends BaseConsoleButton {
             this.onKeyUp
         );
 
-        FApp.instance.ticker.add(this.onTick, this);
-    }
-
-    protected onTick(): void {
-        if (!this.isClicked) {
-
-        }
     }
 
     protected onClick(): void {

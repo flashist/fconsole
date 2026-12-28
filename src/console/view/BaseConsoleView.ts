@@ -96,6 +96,15 @@ export class BaseConsoleView extends BaseObject {
     }
 
 
+    public destruction(): void {
+        super.destruction();
+        this.dragHelper.destruction();
+        this.captureKeyBtn.destruction();
+        this.captureClickBtn.destruction();
+        for (const button of this.titleBtns) button.destruction();
+        if (!this.view.destroyed) this.view.destroy({ children: true });
+    }
+
     protected addListeners(): void {
         super.addListeners();
 

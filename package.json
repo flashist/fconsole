@@ -1,6 +1,6 @@
 {
   "name": "@flashist/fconsole",
-  "version": "0.0.102",
+  "version": "0.0.104",
   "license": "MIT",
   "private": false,
   "repository": {
@@ -27,14 +27,14 @@
   "typings": "index.d.ts",
   "scripts": {
     "build": "rimraf dist && tsc && gulp copy-to-dist",
-    "deps:local": "npm install --no-save --install-links ../flibs/dist"
+    "deps:local": "node ../flibs/scripts/use-local-builds.mjs"
   },
   "dependencies": {
-    "@flashist/fcore": "^0.0.190",
-    "@flashist/flibs": "^0.0.385"
+    "@flashist/fcore": "^0.0.194",
+    "@flashist/flibs": "^0.0.387"
   },
   "devDependencies": {
-    "@flashist/fbuildscripts": "^0.0.67",
+    "@flashist/fbuildscripts": "^0.0.68",
     "gulp": "^5.0.1",
     "pixi.js": "^8.24.0",
     "rimraf": "^6.1.6",

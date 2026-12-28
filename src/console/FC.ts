@@ -20,6 +20,7 @@ import { DefaultFConsoneConfigVO } from "./config/DefaultFConsoneConfigVO";
 import { IFConsoleConfigVO } from "./config/IFConsoleConfigVO";
 
 export class FC {
+    private static ownerApp?: FApp;
     private static eventListenerHelper: EventListenerHelper;
 
     private static _root: DisplayObjectContainer;
@@ -37,7 +38,7 @@ export class FC {
     public static displayListView: DisplayListView;
 
     static startInit(root?: DisplayObjectContainer, configChanges?: Partial<IFConsoleConfigVO>): void {
-
+        FC.destruction();
         Logger.log("FConsole Class (FC): ", FC);
 
         const config: IFConsoleConfigVO = new DefaultFConsoneConfigVO();
@@ -90,10 +91,37 @@ export class FC {
             }
         );
 
-        FApp.instance.ticker.add(FC.onTicker);
+        FC.ownerApp = FApp.instance;
+        FC.ownerApp.ticker.add(FC.onTicker);
 
         FC.root = root;
         FC.visible = FC.config.console.defaultVisible;
+    }
+
+    /** Release only console-owned resources. The caller owns the stage and app. */
+    static destruction(): void {
+        const helper = FC.eventListenerHelper;
+        if (!helper) return;
+        FC.eventListenerHelper = undefined;
+        FC.passwordInputIndex = 0;
+        const cleanup = [
+            () => helper.destruction(),
+            () => FC.ownerApp?.ticker?.remove(FC.onTicker),
+            () => FC.contentCont?.removeFromParent(),
+            () => FC.displayListView?.destruction(),
+            () => FC.view?.destruction(),
+            () => FC.tooltipManager?.destruction(),
+            () => FC.contentCont?.destroy({ children: true })
+        ];
+        let failure: unknown;
+        for (const release of cleanup) {
+            try { release(); } catch (error) { failure ??= error; }
+        }
+        FC._root = FC.contentCont = FC.viewsCont = FC.tooltipsCont = undefined;
+        FC.view = FC.displayListView = FC.tooltipManager = undefined;
+        FC.config = undefined;
+        FC.ownerApp = undefined;
+        if (failure) throw failure;
     }
 
     private static onTicker(): void {
@@ -111,10 +139,11 @@ export class FC {
     }
 
     public static get visible(): boolean {
-        return FC.view.visible;
+        return FC.view?.visible ?? false;
     }
 
     public static set visible(value: boolean) {
+        if (!FC.view) return;
         if (value) {
             FC.showView(FC.view, false);
             DisplayTools.moveObjectToTopLayer(FC.viewsCont);
@@ -137,7 +166,7 @@ export class FC {
         FC.moveViewToTopLayer(view);
 
         if (moveToMouse) {
-            const globalPos: Point = FApp.instance.getGlobalInteractionPosition();
+            const globalPos: Point = FC.ownerApp.getGlobalInteractionPosition();
             let localPos = view.view.parent.toLocal(
                 new Point(globalPos.x + 1, globalPos.y + 1)
             );
