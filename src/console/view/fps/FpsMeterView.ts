@@ -44,17 +44,17 @@ export class FpsMeterView extends FContainer {
         this.field.height = this.border.height - FC.config.fpsSettings.fieldToBorderPadding * 2;
     }
 
-    protected onAddedToStage(): void {
-        super.onAddedToStage();
+    protected addListeners(): void {
+        super.addListeners();
 
-        this.ownerTicker = FApp.instance.ticker;
-        this.ownerTicker.add(this.checkFps, this);
+        this.ownerTicker = FApp.instance?.ticker;
+        this.ownerTicker?.add(this.checkFps, this);
     }
 
-    protected onRemovedFromStage(): void {
+    protected removeListeners(): void {
         this.ownerTicker?.remove(this.checkFps, this);
         this.ownerTicker = undefined;
-        super.onRemovedFromStage();
+        super.removeListeners();
     }
 
     protected checkFps(): void {
